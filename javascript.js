@@ -59,13 +59,54 @@ const newBookForm = document.querySelector('#new-book-form');
 
 newBookForm.addEventListener("submit", function(event) {
     event.preventDefault();
-    addBookToLibrary();
+
+    const isAuthorValid = isValidAuthor();
+
+    setAuthorClass(isAuthorValid);
+    updateAuthorError(isAuthorValid);
+
+    if (isAuthorValid){
+        addBookToLibrary();
+    }
 });
 
-const author = document.getElementById('title');
- author.addEventListener('input', (event) => {
-    if (author.validity.valueMissing) {
-        author.setCustomValidity("Please enter author name!");
+const author = document.getElementById('author');
+const authorError = document.getElementById('author-error');
+
+
+const isValidAuthor = () => {
+    const validity = author.value.length !== 0;
+    return validity;
+};
+
+const setAuthorClass = (isValid) => {
+    author.className = isValid ? "valid" : "invalid";
+};
+
+const updateAuthorError = (isValid) => {
+    if (isValid) {
+        authorError.textContent = "";
+        authorError.removeAttribute("class");
+    } else {
+        authorError.textContent = "Please enter an author name!";
+        authorError.setAttribute("class", "active");
     }
- })
+};
+
+const handleInput = () => {
+    const validity = isValidAuthor();
+    setAuthorClass(validity);
+    updateAuthorError(validity);
+}
+
+const handleSubmit = (event) => {
+    event.preventDefault();
+    const validity = isValidAuthor();
+    setAuthorClass(validity);
+    updateAuthorError(validity);
+}
+
+const validity = isValidAuthor();
+setAuthorClass(validity);
+
 
