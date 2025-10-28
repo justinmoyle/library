@@ -55,8 +55,17 @@ newBookbtn.addEventListener("click", function(){
     newBookForm.style.display = "block";
 })
 
-document.querySelector("#new-book-form").addEventListener("submit", function(event) {
+const newBookForm = document.querySelector('#new-book-form');
+
+newBookForm.addEventListener("submit", function(event) {
     event.preventDefault();
     addBookToLibrary();
-})
+});
+
+const author = document.getElementById('title');
+ author.addEventListener('input', (event) => {
+    if (author.validity.valueMissing) {
+        author.setCustomValidity("Please enter author name!");
+    }
+ })
 
