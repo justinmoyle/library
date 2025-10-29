@@ -29,7 +29,9 @@ h4 {
 }
 
 #new-book-form {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
   margin: 0 auto;
   margin-top: 10px;
   padding: 15px;
@@ -272,3 +274,25 @@ select option {
 }
 
 
+/* Form Validity */
+
+input.invalid {
+  border: 2px solid #990000;
+  background-color: #ffdddd;
+}
+
+
+#author-error, #title-error, #pages-error {
+  width: 100%;
+  font-size: 80%;
+  inset: 0;
+  color: rgb(255, 255, 255);
+  
+  padding: 5px;
+  border-radius: 0 0 5px 5px;
+  box-sizing: border-box;
+}
+
+#author-error.active, #title-error.active, #pages-error.active {
+background-color: #990000;
+}

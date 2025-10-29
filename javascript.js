@@ -51,62 +51,91 @@ function addBookToLibrary() {
 
 let newBookbtn = document.querySelector("#new-book-btn");
 newBookbtn.addEventListener("click", function(){
+
     let newBookForm = document.querySelector("#new-book-form");
-    newBookForm.style.display = "block";
+    newBookForm.style.display = "flex";
 })
 
 const newBookForm = document.querySelector('#new-book-form');
+const authorInput = document.getElementById('author');
+const titleInput = document.getElementById('title');
+const pagesInput = document.getElementById('pages');
+
+const authorError = document.getElementById('author-error');
+const titleError = document.getElementById('title-error');
+const pagesError = document.getElementById('pages-error');
+
 
 newBookForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const isAuthorValid = isValidAuthor();
+    const isTitleValid = isValidInput(titleInput);
+    setInputClass(titleInput, isTitleValid);
+    updateError(titleError, isTitleValid, "Please enter a title!");
 
-    setAuthorClass(isAuthorValid);
-    updateAuthorError(isAuthorValid);
+    const isAuthorValid = isValidInput(authorInput);
+    setInputClass(authorInput, isAuthorValid);
+    updateError(authorError, isAuthorValid, "Please enter an author name!");
 
-    if (isAuthorValid){
+    const isPagesValid = isValidInput(pagesInput);
+    setInputClass(pagesInput, isPagesValid);
+    updateError(pagesError, isPagesValid, "Please enter the page amount!");
+
+    const isFormValid = isTitleValid && isAuthorValid && isPagesValid;
+
+    if (isFormValid){
         addBookToLibrary();
+        newBookForm.reset();
     }
 });
 
-const author = document.getElementById('author');
-const authorError = document.getElementById('author-error');
 
-
-const isValidAuthor = () => {
-    const validity = author.value.length !== 0;
-    return validity;
+/** 
+  @param {HTMLElement} inputElement 
+  @returns {boolean}
+*/
+const isValidInput = (inputElement) => {
+    return inputElement.value.length !== 0;
 };
 
-const setAuthorClass = (isValid) => {
-    author.className = isValid ? "valid" : "invalid";
+/**
+ * @param {HTMLElement} inputElement
+ * @param {boolean} isValid
+ */
+
+const setInputClass = (inputElement, isValid) => {
+    inputElement.className = isValid ? "valid" : "invalid";
 };
 
-const updateAuthorError = (isValid) => {
+/**
+ * @param {HTMLElement} errorElement
+ * @param {boolean} isValid
+ * @param {string} errorMessage
+ */
+
+const updateError = (errorElement, isValid, errorMessage) => {
     if (isValid) {
-        authorError.textContent = "";
-        authorError.removeAttribute("class");
+        errorElement.textContent = "";
+        errorElement.removeAttribute("class");
     } else {
-        authorError.textContent = "Please enter an author name!";
-        authorError.setAttribute("class", "active");
+        errorElement.textContent = errorMessage;
+        errorElement.setAttribute("class", "active");
     }
 };
 
-const handleInput = () => {
-    const validity = isValidAuthor();
-    setAuthorClass(validity);
-    updateAuthorError(validity);
-}
+// const handleInput = () => {
+//     const validity = isValidAuthor();
+//     setAuthorClass(validity);
+//     updateAuthorError(validity);
+// }
 
-const handleSubmit = (event) => {
-    event.preventDefault();
-    const validity = isValidAuthor();
-    setAuthorClass(validity);
-    updateAuthorError(validity);
-}
+// const handleSubmit = (event) => {
+//     event.preventDefault();
+//     const validity = isValidAuthor();
+//     setAuthorClass(validity);
+//     updateAuthorError(validity);
+// }
 
-const validity = isValidAuthor();
-setAuthorClass(validity);
+
 
 
